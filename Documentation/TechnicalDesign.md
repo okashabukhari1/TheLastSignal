@@ -55,3 +55,12 @@ AI Navigation: add only when needed. Starter Assets Third Person Controller: eva
 | Hero character | under 40k triangles |
 | Textures | 2K maximum for hero assets, 1K or less for props |
 | Realtime shadow lights | 1 |
+
+## Interaction (Part 3)
+- `IInteractable`: `Prompt` (empty or null means not targetable) and `Interact(KeyRing)` returning a feedback message.
+- `PlayerInteractor`: nearest interactable within 1.6 m, in front of the player, not blocked by geometry. Key: E.
+- `KeyRing` holds card IDs. `Door`, `PowerSwitch`, `AccessCardPickup` implement the interface.
+- `InteractionPromptUI` is a placeholder (IMGUI) until the real UI exists.
+- Test scene: `Assets/_Project/Scenes/InteractionTest.unity`.
+
+Not in this part: saving game state, examine view, journal, sounds.

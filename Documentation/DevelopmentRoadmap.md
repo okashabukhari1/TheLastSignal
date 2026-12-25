@@ -14,3 +14,5 @@ Phase 1 is as specified. Phases 2-10 are a **proposal** and need approval.
 | 8 | Cinematics and audio | Timeline sequences, ambience, music, voice | Key scenes staged with audio |
 | 9 | Optimisation and QA | Profiling, bug fixing | Budgets met on target hardware, no blockers |
 | 10 | Release | Linux build, packaging | Build runs on a clean machine |
+
+Status: phases 1 and 2 done. Phase 3: interaction, door, switch and card done; game state and save basics remain.

@@ -2,18 +2,25 @@
 
 - **Genre:** Psychological thriller / mystery
 - **Camera:** Third-person
-- **Visual direction:** Realistic, cinematic
+- **Visual direction:** Stylized, atmospheric 3D (not photorealistic)
 - **Target playtime:** 30-60 minutes
 - **Target platform:** Linux desktop (primary development OS)
 - **Engine:** Unity 6.7 LTS, URP
 
 ## Core concept
-Daniel Hayes investigates the ECHO-7 research station and NEXUS Research Corporation's Project REMNANT.
-This wording is a placeholder summary of the given facts. Detailed concept: to be decided.
+Explore the abandoned orbital station ECHO-7, investigate the missing crew, and discover that your own memories cannot
+be trusted. No combat. Atmosphere and storytelling come first.
 
-## Gameplay pillars (proposed, needs approval)
-Taken from the planned script modules:
-1. Investigation
-2. Interaction and dialogue
-3. Puzzles
-4. Cinematic atmosphere
+## Gameplay pillars
+1. Exploration of one interconnected station
+2. Investigation: documents, recordings, journal (Tab)
+3. Puzzles: electrical circuits and access systems
+4. Dialogue with ARIA, with choices
+5. Scripted psychological effects, never random ones
+
+## Controls
+WASD move, mouse camera, Shift run, Ctrl crouch, E interact, Tab journal, Esc pause.
+
+## Locations
+Docking Bay, Main Corridor (reused with new lighting and sound), Crew Quarters, Medical Bay, Research Lab,
+Memory Chamber, Central Control.
