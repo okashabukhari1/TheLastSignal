@@ -70,3 +70,20 @@ Not in this part: saving game state, examine view, journal, sounds.
 - `SaveSystem`: one slot, `save.json` in `Application.persistentDataPath`. F5 saves, F9 loads.
 - Saved: player position and view, cards, and every `ISaveable` (door, switch, card pickup), keyed by object name.
 - Not saved: crouch state, open examine view. Object names must be unique in a scene.
+
+## Dialogue and investigation (Part 4)
+- `Conversation` holds lines and choices; a choice can require a clue. Plays from line 0 once, then from `repeatStart`.
+- `DialogueRunner`: E advances, 1-3 pick a choice. Player is frozen.
+- `Journal` holds clues (no duplicates); `JournalView` toggles with Tab. Clues and heard conversations are saved.
+- Screens are IMGUI placeholders. No voice, subtitles timing or branching flags beyond clues.
+- Test loop: talk to ARIA, read the station log, ask her about the login, check the journal.
+- Lines after "Then why did you say welcome back?" and the log's login entry are placeholder writing, not from the story notes.
+
+## Chapter 1 level
+`Assets/_Project/Scenes/Chapter1.unity`: docking bay (z 0-8), corridor (z 8-20), control room (z 20-26).
+Order: airlock, access card (corridor, left wall), locked door, emergency power (control room), terminal.
+`Examinable.requiredPower` keeps an object dead until a switch is on. Lights are realtime, without shadows; nothing
+is baked. Daniel is still the placeholder capsule.
+
+Standalone development build, 1280x720, power off, camera turning: 30.0 FPS capped (p99 33.6 ms), 1249 FPS
+uncapped, 109 draw calls, 11k triangles, 369 MB process memory. GPU frame time unavailable.

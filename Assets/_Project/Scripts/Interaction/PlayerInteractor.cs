@@ -1,3 +1,5 @@
+using TheLastSignal.Dialogue;
+using TheLastSignal.Investigation;
 using TheLastSignal.Player;
 using UnityEngine;
 
@@ -5,6 +7,7 @@ namespace TheLastSignal.Interaction
 {
     /// <summary>Targets the nearest interactable in front of the player and runs it on the Interact key.</summary>
     [RequireComponent(typeof(PlayerInputHandler), typeof(KeyRing), typeof(ExamineViewer))]
+    [RequireComponent(typeof(DialogueRunner), typeof(Journal), typeof(JournalView))]
     public sealed class PlayerInteractor : MonoBehaviour
     {
         [SerializeField] float reach = 1.6f;
@@ -15,6 +18,9 @@ namespace TheLastSignal.Interaction
         PlayerInputHandler input;
         KeyRing keys;
         ExamineViewer viewer;
+        DialogueRunner dialogue;
+        Journal journal;
+        JournalView journalView;
         string message;
         float messageUntil;
 
@@ -26,10 +32,26 @@ namespace TheLastSignal.Interaction
             input = GetComponent<PlayerInputHandler>();
             keys = GetComponent<KeyRing>();
             viewer = GetComponent<ExamineViewer>();
+            dialogue = GetComponent<DialogueRunner>();
+            journal = GetComponent<Journal>();
+            journalView = GetComponent<JournalView>();
         }
 
         void Update()
         {
+            if (journalView.IsOpen)
+            {
+                Current = null;
+                return;
+            }
+
+            if (dialogue.IsRunning)
+            {
+                Current = null;
+                if (input.InteractPressed) dialogue.Advance();
+                return;
+            }
+
             if (viewer.IsOpen)
             {
                 Current = null;
@@ -41,7 +63,9 @@ namespace TheLastSignal.Interaction
             if (Current == null || !input.InteractPressed) return;
 
             var feedback = Current.Interact(keys);
-            if (Current is IExaminable subject) viewer.Show(subject.Title, subject.Body);
+            if (Current is IExaminable subject && subject.Body != null) viewer.Show(subject.Title, subject.Body);
+            if (Current is IClueSource source) journal.Add(source.Clue);
+            if (Current is Conversation talk) dialogue.Begin(talk);
             if (string.IsNullOrEmpty(feedback)) return;
             message = feedback;
             messageUntil = Time.time + messageSeconds;

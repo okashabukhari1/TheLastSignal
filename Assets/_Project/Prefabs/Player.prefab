@@ -164,6 +164,9 @@ GameObject:
   - component: {fileID: 562712142712609388}
   - component: {fileID: 223524562049592660}
   - component: {fileID: 8431928718038211450}
+  - component: {fileID: 3193042074253743638}
+  - component: {fileID: 2735564289740643598}
+  - component: {fileID: 366709319742608252}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -339,6 +342,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa2c24cf2e271d132b110d2791a74450, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TheLastSignal.Runtime::TheLastSignal.Interaction.SaveSystem
+--- !u!114 &3193042074253743638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6442596085152504780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a592356631eeb8132a0ef0fc7dc380b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TheLastSignal.Runtime::TheLastSignal.Investigation.Journal
+--- !u!114 &2735564289740643598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6442596085152504780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51dcee47dee4b7a10b7b1caabf8c5e06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TheLastSignal.Runtime::TheLastSignal.Investigation.JournalView
+--- !u!114 &366709319742608252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6442596085152504780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2c2b8223494307dca47c2ee8f5fc7aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TheLastSignal.Runtime::TheLastSignal.Dialogue.DialogueRunner
 --- !u!1 &7895440129423555840
 GameObject:
   m_ObjectHideFlags: 0

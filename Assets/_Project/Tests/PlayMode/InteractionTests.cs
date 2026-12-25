@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
-public class InteractionTests : InputTestFixture
+public partial class InteractionTests : InputTestFixture
 {
     const string ScenePath = "Assets/_Project/Scenes/InteractionTest.unity";
     Keyboard keyboard;

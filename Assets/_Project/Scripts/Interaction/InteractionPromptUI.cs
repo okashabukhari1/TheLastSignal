@@ -13,6 +13,7 @@ namespace TheLastSignal.Interaction
 
         void OnGUI()
         {
+            if (GetComponent<TheLastSignal.Dialogue.DialogueRunner>().IsRunning) return;
             var text = interactor.Message ?? (interactor.Current != null ? "[E] " + interactor.Current.Prompt : null);
             if (text == null) return;
 

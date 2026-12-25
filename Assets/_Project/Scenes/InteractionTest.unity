@@ -1078,6 +1078,223 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 642060714}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &736762158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 736762163}
+  - component: {fileID: 736762162}
+  - component: {fileID: 736762161}
+  - component: {fileID: 736762160}
+  - component: {fileID: 736762159}
+  m_Layer: 0
+  m_Name: AriaTerminal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &736762159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736762158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd3f5cbe5243cd41eb1cf17c9104416e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TheLastSignal.Runtime::TheLastSignal.Dialogue.Conversation
+  displayName: ARIA
+  lines:
+  - speaker: ARIA
+    text: Welcome back, Commander.
+    next: 1
+    choices: []
+    clue:
+      id: 
+      title: 
+      text: 
+  - speaker: Daniel
+    text: Commander? I'm an engineer. Who are you?
+    next: 2
+    choices: []
+    clue:
+      id: 
+      title: 
+      text: 
+  - speaker: ARIA
+    text: I apologize. System identification error.
+    next: 3
+    choices: []
+    clue:
+      id: 
+      title: 
+      text: 
+  - speaker: Daniel
+    text: How long has this station been abandoned?
+    next: 4
+    choices: []
+    clue:
+      id: 
+      title: 
+      text: 
+  - speaker: ARIA
+    text: According to station records, 184 days.
+    next: 5
+    choices: []
+    clue:
+      id: aria-184-days
+      title: 'ARIA: 184 days'
+      text: ARIA says the station has been abandoned for 184 days. She also welcomed me back.
+  - speaker: Daniel
+    text: Then why did you say welcome back?
+    next: 6
+    choices: []
+    clue:
+      id: 
+      title: 
+      text: 
+  - speaker: ARIA
+    text: ...
+    next: -1
+    choices: []
+    clue:
+      id: 
+      title: 
+      text: 
+  - speaker: ARIA
+    text: Yes, Daniel?
+    next: -1
+    choices:
+    - text: The station log shows my login. Was I here before?
+      next: 8
+      requiredClue: station-log
+    - text: Why did you call me Commander?
+      next: 9
+      requiredClue: 
+    - text: Never mind.
+      next: -1
+      requiredClue: 
+    clue:
+      id: 
+      title: 
+      text: 
+  - speaker: ARIA
+    text: You have no prior record aboard ECHO-7.
+    next: 7
+    choices: []
+    clue:
+      id: aria-denial
+      title: ARIA denies the log
+      text: ARIA says I have no record here. The station log says otherwise.
+  - speaker: ARIA
+    text: A system identification error. Nothing more.
+    next: 7
+    choices: []
+    clue:
+      id: 
+      title: 
+      text: 
+  repeatStart: 7
+--- !u!23 &736762160
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736762158}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 267017b3157a51e89822816c7f9a5549, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &736762161
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736762158}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &736762162
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736762158}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &736762163
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736762158}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3, y: 1.2, z: 3.8}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &893920823
 GameObject:
   m_ObjectHideFlags: 0
@@ -2023,6 +2240,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: TheLastSignal.Runtime::TheLastSignal.Interaction.AccessCardPickup
   cardId: echo7-maintenance
   displayName: Maintenance Access Card
+  description: 'NEXUS Research Corporation
+
+    ECHO-7 Security Access
+
+    Orbital Research Station
+
+    Issued 2047'
 --- !u!4 &2014868837
 Transform:
   m_ObjectHideFlags: 0
@@ -2201,7 +2425,13 @@ MonoBehaviour:
 
     Communications offline for 184 days.
 
-    Crew status: unaccounted.'
+    Crew status: unaccounted.
+
+    Last login: D. HAYES.'
+  clue:
+    id: station-log
+    title: Station log
+    text: Offline for 184 days. The last login is mine. Have I been here before?
 --- !u!23 &2145945618
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2391,3 +2621,4 @@ SceneRoots:
   - {fileID: 1841845923}
   - {fileID: 2000343556}
   - {fileID: 2145945621}
+  - {fileID: 736762163}

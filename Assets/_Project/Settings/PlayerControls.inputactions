@@ -67,6 +67,42 @@
           "processors": "",
           "interactions": "",
           "initialStateCheck": false
+        },
+        {
+          "name": "Journal",
+          "type": "Button",
+          "id": "74821b45-6eca-4bac-ab84-2ebd83a18b61",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Choice1",
+          "type": "Button",
+          "id": "20ed702e-f4aa-4f81-9270-d67b8fa828c6",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Choice2",
+          "type": "Button",
+          "id": "15beaa5c-e47e-486c-8783-061ac44041fa",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Choice3",
+          "type": "Button",
+          "id": "313430d8-5e5a-49d3-a778-fa5a02e4a1eb",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
         }
       ],
       "bindings": [
@@ -210,6 +246,50 @@
           "processors": "",
           "groups": "",
           "action": "Load",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "707e5b0b-46bc-453c-a50f-59a604f8e1e8",
+          "path": "<Keyboard>/tab",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Journal",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "788fcb11-eeea-463f-a736-13cbc572a75f",
+          "path": "<Keyboard>/1",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Choice1",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "74cb238b-5ebb-4fa6-9e78-93bbfbbfdbe7",
+          "path": "<Keyboard>/2",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Choice2",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "802dc304-fd94-4c09-8f7d-d7741d86fd36",
+          "path": "<Keyboard>/3",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Choice3",
           "isComposite": false,
           "isPartOfComposite": false
         }
