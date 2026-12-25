@@ -64,3 +64,9 @@ AI Navigation: add only when needed. Starter Assets Third Person Controller: eva
 - Test scene: `Assets/_Project/Scenes/InteractionTest.unity`.
 
 Not in this part: saving game state, examine view, journal, sounds.
+
+## Examine view and saving (Part 3)
+- `IExaminable` objects (station log, access card) open `ExamineViewer`; E closes it. Movement and camera freeze.
+- `SaveSystem`: one slot, `save.json` in `Application.persistentDataPath`. F5 saves, F9 loads.
+- Saved: player position and view, cards, and every `ISaveable` (door, switch, card pickup), keyed by object name.
+- Not saved: crouch state, open examine view. Object names must be unique in a scene.

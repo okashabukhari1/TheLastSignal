@@ -8,6 +8,8 @@ namespace TheLastSignal.Interaction
     {
         readonly HashSet<string> cards = new HashSet<string>();
 
+        public IEnumerable<string> Cards => cards;
+        public void Clear() => cards.Clear();
         public void Add(string cardId) => cards.Add(cardId);
         public bool Has(string cardId) => cards.Contains(cardId);
     }

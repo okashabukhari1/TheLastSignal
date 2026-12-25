@@ -4,7 +4,7 @@ using UnityEngine;
 namespace TheLastSignal.Interaction
 {
     /// <summary>Targets the nearest interactable in front of the player and runs it on the Interact key.</summary>
-    [RequireComponent(typeof(PlayerInputHandler), typeof(KeyRing))]
+    [RequireComponent(typeof(PlayerInputHandler), typeof(KeyRing), typeof(ExamineViewer))]
     public sealed class PlayerInteractor : MonoBehaviour
     {
         [SerializeField] float reach = 1.6f;
@@ -14,6 +14,7 @@ namespace TheLastSignal.Interaction
         readonly Collider[] nearby = new Collider[16];
         PlayerInputHandler input;
         KeyRing keys;
+        ExamineViewer viewer;
         string message;
         float messageUntil;
 
@@ -24,14 +25,23 @@ namespace TheLastSignal.Interaction
         {
             input = GetComponent<PlayerInputHandler>();
             keys = GetComponent<KeyRing>();
+            viewer = GetComponent<ExamineViewer>();
         }
 
         void Update()
         {
+            if (viewer.IsOpen)
+            {
+                Current = null;
+                if (input.InteractPressed) viewer.Close();
+                return;
+            }
+
             Current = FindTarget();
             if (Current == null || !input.InteractPressed) return;
 
             var feedback = Current.Interact(keys);
+            if (Current is IExaminable subject) viewer.Show(subject.Title, subject.Body);
             if (string.IsNullOrEmpty(feedback)) return;
             message = feedback;
             messageUntil = Time.time + messageSeconds;

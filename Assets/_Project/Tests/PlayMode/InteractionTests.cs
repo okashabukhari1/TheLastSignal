@@ -19,6 +19,8 @@ public class InteractionTests : InputTestFixture
     Door door;
     PowerSwitch power;
     AccessCardPickup card;
+    ExamineViewer viewer;
+    SaveSystem saves;
 
     public override void Setup()
     {
@@ -43,7 +45,18 @@ public class InteractionTests : InputTestFixture
         door = Object.FindAnyObjectByType<Door>();
         power = Object.FindAnyObjectByType<PowerSwitch>();
         card = Object.FindAnyObjectByType<AccessCardPickup>();
+        viewer = player.GetComponent<ExamineViewer>();
+        saves = player.GetComponent<SaveSystem>();
+        saves.FilePath = System.IO.Path.Combine(Application.temporaryCachePath, "test-save.json");
+        System.IO.File.Delete(saves.FilePath);
         yield return Frames(10);
+    }
+
+    IEnumerator Load_KeepingSave()
+    {
+        var bytes = System.IO.File.ReadAllBytes(saves.FilePath);
+        yield return Load();
+        System.IO.File.WriteAllBytes(saves.FilePath, bytes);
     }
 
     static IEnumerator Frames(int count)
@@ -151,6 +164,92 @@ public class InteractionTests : InputTestFixture
         Assert.IsTrue(lamp.enabled);
         yield return PressInteract();
         Assert.IsFalse(lamp.enabled);
+    }
+
+    IEnumerator Tap(UnityEngine.InputSystem.Controls.ButtonControl key)
+    {
+        Press(key);
+        yield return Frames(2);
+        Release(key);
+        yield return Frames(2);
+    }
+
+    IEnumerator AtLog() => Stand(new Vector3(-3f, 0f, 3f), Vector3.forward);
+
+    [UnityTest] public IEnumerator ExaminingTheLogShowsItsTextAndEClosesIt()
+    {
+        yield return Load();
+        yield return AtLog();
+        yield return PressInteract();
+        Assert.IsTrue(viewer.IsOpen);
+        StringAssert.Contains("184 days", viewer.Body);
+        yield return PressInteract();
+        Assert.IsFalse(viewer.IsOpen);
+    }
+
+    [UnityTest] public IEnumerator PlayerCannotMoveWhileExamining()
+    {
+        yield return Load();
+        yield return AtLog();
+        yield return PressInteract();
+        var start = player.transform.position;
+        Press(keyboard.sKey);
+        yield return Frames(30);
+        Assert.Less(Vector3.Distance(start, player.transform.position), 0.05f);
+    }
+
+    [UnityTest] public IEnumerator PickingUpTheCardShowsIt()
+    {
+        yield return Load();
+        yield return AtCard();
+        yield return PressInteract();
+        Assert.IsTrue(viewer.IsOpen);
+        StringAssert.Contains("ECHO-7", viewer.Body);
+    }
+
+    [UnityTest] public IEnumerator LoadRestoresWorldCardsAndPosition()
+    {
+        yield return Load();
+        yield return AtCard();
+        yield return PressInteract();
+        yield return PressInteract();
+        yield return AtSwitch();
+        yield return PressInteract();
+        yield return AtDoor();
+        yield return PressInteract();
+        yield return Tap(keyboard.f5Key);
+        var saved = player.transform.position;
+
+        yield return Load_KeepingSave();
+        Assert.IsFalse(door.IsOpen);
+        yield return Tap(keyboard.f9Key);
+
+        Assert.IsTrue(keys.Has("echo7-maintenance"));
+        Assert.IsFalse(card.gameObject.activeSelf);
+        Assert.IsTrue(power.IsOn);
+        Assert.IsTrue(door.IsOpen);
+        Assert.Less(Vector3.Distance(saved, player.transform.position), 0.1f);
+    }
+
+    [UnityTest] public IEnumerator LoadUndoesChangesMadeAfterSaving()
+    {
+        yield return Load();
+        saves.Save();
+        yield return AtCard();
+        yield return PressInteract();
+        yield return PressInteract();
+        Assert.IsTrue(saves.Load());
+        yield return Frames(2);
+        Assert.IsTrue(card.gameObject.activeSelf);
+        Assert.IsFalse(keys.Has("echo7-maintenance"));
+    }
+
+    [UnityTest] public IEnumerator MissingOrBrokenSaveIsIgnored()
+    {
+        yield return Load();
+        Assert.IsFalse(saves.Load());
+        System.IO.File.WriteAllText(saves.FilePath, "not json");
+        Assert.IsFalse(saves.Load());
     }
 }
 #endif

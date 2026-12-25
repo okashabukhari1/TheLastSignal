@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace TheLastSignal.Interaction
 {
-    public sealed class Door : MonoBehaviour, IInteractable
+    public sealed class Door : MonoBehaviour, IInteractable, ISaveable
     {
         [SerializeField] Transform panel;
         [SerializeField] string requiredCardId = "echo7-maintenance";
@@ -17,6 +17,17 @@ namespace TheLastSignal.Interaction
 
         /// <summary>Empty once open, so the door stops being targeted.</summary>
         public string Prompt => IsOpen ? null : "Open door";
+
+        public string SaveId => name;
+        public bool SaveState => IsOpen;
+
+        /// <summary>Jumps straight to the saved position, without the sliding motion.</summary>
+        public void Restore(bool open)
+        {
+            IsOpen = open;
+            raised = open ? openHeight : 0f;
+            panel.localPosition = closedPosition + Vector3.up * raised;
+        }
 
         void Awake() => closedPosition = panel.localPosition;
 

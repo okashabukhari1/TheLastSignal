@@ -49,6 +49,24 @@
           "processors": "",
           "interactions": "",
           "initialStateCheck": false
+        },
+        {
+          "name": "Save",
+          "type": "Button",
+          "id": "17ddb0b8-06ba-431d-bcde-fa3e1c9a77ff",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Load",
+          "type": "Button",
+          "id": "ff91269c-ec63-4003-b805-840523012035",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
         }
       ],
       "bindings": [
@@ -170,6 +188,28 @@
           "processors": "",
           "groups": "",
           "action": "Interact",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "904f02a1-c016-473e-9ea3-f3809afad02b",
+          "path": "<Keyboard>/f5",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Save",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "d05b15e7-8620-446b-bb3c-f5a7639d4128",
+          "path": "<Keyboard>/f9",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Load",
           "isComposite": false,
           "isPartOfComposite": false
         }

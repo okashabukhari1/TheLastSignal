@@ -162,6 +162,8 @@ GameObject:
   - component: {fileID: 5777684456160089444}
   - component: {fileID: 4767483073412096626}
   - component: {fileID: 562712142712609388}
+  - component: {fileID: 223524562049592660}
+  - component: {fileID: 8431928718038211450}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -313,6 +315,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd88eeeba617cfffa99b21bcb61c8694, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TheLastSignal.Runtime::TheLastSignal.Interaction.InteractionPromptUI
+--- !u!114 &223524562049592660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6442596085152504780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b67a15059a2b34491b3fe5dc19f0dc96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TheLastSignal.Runtime::TheLastSignal.Interaction.ExamineViewer
+--- !u!114 &8431928718038211450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6442596085152504780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa2c24cf2e271d132b110d2791a74450, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TheLastSignal.Runtime::TheLastSignal.Interaction.SaveSystem
 --- !u!1 &7895440129423555840
 GameObject:
   m_ObjectHideFlags: 0
